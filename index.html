@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARE YOU STILL MAD AT ME</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ffc0cb, #ffb3d9);
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-top: 22vh;
+    font-size: 1.9rem;
+    color: #ff1a75;
+    padding: 0 18px;
+    transition: 0.3s;
+  }
+
+  .btn {
+    padding: 14px 30px;
+    font-size: 18px;
+    margin: 12px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.25s ease;
+  }
+
+  #yes {
+    background: #00c853;
+    color: white;
+  }
+
+  #no {
+    background: #ff1744;
+    color: white;
+    position: relative;
+  }
+
+  #final {
+    display: none;
+    font-size: 1.7rem;
+    color: #ff1a75;
+    margin-top: 25vh;
+    padding: 20px;
+  }
+
+  /* floating hearts */
+  .heart {
+    position: absolute;
+    color: #ff4da6;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1 id="question">˚ ༘ ⋆｡˚♡ ARE YOU STILL MAD AT ME˚ ༘ ⋆｡˚♡</h1>
+<button id="yes" class="btn">Yes</button>
+<button id="no" class="btn">No</button>
+
+<div id="final">OF COURSE YOU'RE NOT MAD AT ME. HOW CAN YOU BE MAD AT ME, PRINCESS? 💗💗💗</div>
+
+<!-- music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+const finalMsg = document.getElementById('final');
+const question = document.getElementById('question');
+const music = document.getElementById('bgMusic');
+
+let yesCount = 0;
+
+const texts = [
+  "still?? 💗",
+  "really?? 💞",
+  "wow... 😔💗",
+  "you sure?? 💓",
+  "okay this hurts 💔",
+  "you're serious?? 💞",
+  "last chance... 💗",
+  "you CANNOT press this 😈💗"
+];
+
+function showFinal() {
+  question.style.display = 'none';
+  yesBtn.style.display = 'none';
+  noBtn.style.display = 'none';
+  finalMsg.style.display = 'block';
+}
+
+// start music on first interaction
+function startMusic() {
+  music.play().catch(()=>{});
+  document.removeEventListener('click', startMusic);
+}
+document.addEventListener('click', startMusic);
+
+// NO → instant ending
+noBtn.addEventListener('click', showFinal);
+
+// YES behavior
+yesBtn.addEventListener('click', () => {
+  yesCount++;
+
+  // change text
+  if (yesCount <= texts.length) {
+    question.innerHTML = texts[yesCount - 1];
+  }
+
+  // 1–4 shrink
+  if (yesCount <= 4) {
+    let scale = 1 - yesCount * 0.15;
+    yesBtn.style.transform = `scale(${scale})`;
+  }
+
+  // 5–7 slight move
+  if (yesCount >= 5 && yesCount <= 7) {
+    moveSlight(yesBtn);
+  }
+
+  // 8+ escape
+  if (yesCount >= 8) {
+    enableEscape(yesBtn);
+  }
+});
+
+function moveSlight(btn) {
+  const x = (Math.random() - 0.5) * 40;
+  const y = (Math.random() - 0.5) * 40;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function enableEscape(btn) {
+  function escape() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
+    btn.style.position = 'absolute';
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+  }
+
+  btn.onmouseover = escape;
+  btn.ontouchstart = escape;
+  btn.ontouchmove = escape;
+}
+
+// floating hearts generator
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '💗';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}, 400);
+</script>
+
+</body>
+</html>
